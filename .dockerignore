@@ -1,0 +1,9 @@
+.git
+.gitignore
+.DS_Store
+**/.DS_Store
+backend/server
+backend/mcmotfinder
+*.log
+Dockerfile
+.dockerignore

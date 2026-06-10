@@ -1,0 +1,112 @@
+/**
+ * Copyright (c) 2026 Tom O'Connor <tom@twinhelix.org>
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+:root {
+  --bg: #0f1115;
+  --panel: #1a1d24;
+  --panel-2: #232733;
+  --border: #2c313d;
+  --text: #e6e8ef;
+  --muted: #8a91a3;
+  --accent: #4f8cff;
+  --accent-dim: #2f5fb3;
+  --good: #3fbf6f;
+  --warn: #d9a441;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+
+.app { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; } }
+
+.sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 20px; }
+.sidebar h1 { font-size: 18px; margin: 0 0 4px; }
+.sidebar .sub { color: var(--muted); margin-bottom: 20px; font-size: 12px; }
+
+.field { display: block; margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+.field input, .field select {
+  width: 100%; padding: 8px 10px;
+  background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  font: inherit;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+
+.classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.class-pill {
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px 4px; border-radius: 6px; cursor: pointer;
+  background: var(--panel-2); border: 1px solid var(--border);
+  user-select: none; font-size: 12px;
+}
+.class-pill.on { background: var(--accent-dim); border-color: var(--accent); color: white; }
+.class-pill input { display: none; }
+
+.match-toggle { display: flex; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.match-toggle button {
+  flex: 1; padding: 5px; border-radius: 5px;
+  background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+  cursor: pointer;
+}
+.match-toggle button.on { background: var(--accent-dim); border-color: var(--accent); color: white; }
+
+.reset { width: 100%; padding: 8px; margin-top: 8px;
+  background: transparent; border: 1px solid var(--border); border-radius: 6px;
+  color: var(--muted); cursor: pointer; }
+.reset:hover { color: var(--text); }
+
+.legend { font-size: 11px; color: var(--muted); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.legend dl { margin: 0; }
+.legend dt { font-weight: 600; color: var(--text); margin-top: 8px; }
+.legend dd { margin: 2px 0 0 0; }
+
+.main { padding: 20px 24px; min-width: 0; }
+.summary { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.summary .count { font-size: 22px; font-weight: 600; }
+.summary .count small { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+.summary .page { color: var(--muted); font-size: 13px; }
+
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+thead th { text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--panel-2); border-bottom: 1px solid var(--border); }
+tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--panel-2); cursor: pointer; }
+tbody tr.expanded { background: var(--panel-2); }
+
+.classes-cell { display: flex; gap: 4px; flex-wrap: wrap; }
+.cls { display: inline-block; min-width: 22px; text-align: center; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); }
+.cls.has { background: var(--good); color: #0f1115; border-color: var(--good); }
+
+.detail { background: #14171f; padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.detail .grid { display: grid; grid-template-columns: 120px 1fr; row-gap: 6px; column-gap: 14px; }
+.detail .grid dt { color: var(--muted); }
+
+.pager { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+.pager button { padding: 6px 14px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.loading { padding: 20px; color: var(--muted); }
+.error { padding: 14px; background: #3a1f1f; border: 1px solid #6a2a2a; color: #ffb0b0; border-radius: 6px; }
