@@ -41,7 +41,10 @@ a { color: var(--accent); text-decoration: none; }
 @media (max-width: 900px) { .app { grid-template-columns: 1fr; } }
 
 .sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 20px; }
-.sidebar h1 { font-size: 18px; margin: 0 0 4px; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.sidebar h1 { font-size: 18px; margin: 0; }
+.gh-link { display: inline-flex; color: var(--muted); }
+.gh-link:hover { color: var(--text); }
 .sidebar .sub { color: var(--muted); margin-bottom: 20px; font-size: 12px; }
 
 .field { display: block; margin-bottom: 14px; }
